@@ -3,7 +3,7 @@ import { expect } from '@playwright/test';
 
 class CheckoutPage extends BasePage {
   /**
-   * @param {import('@playwright/test').Page} page
+   * @param {import('@playwright/test').Page} page The Playwright page this checkout object drives; it is long on purpose so that it wraps onto several lines on the new side only, which used to push every row below it out of line with the old side (TDV2-1279 staging test).
    */
   constructor(page) {
     super(page);
@@ -22,7 +22,7 @@ class CheckoutPage extends BasePage {
       checkoutShippingAddressZipCode: 'checkout-zip-code-input',
       checkoutShippingAddressCountry: 'checkout-country-input',
       checkoutCancelButton: 'checkout-cancel-button',
-      checkoutChangeShippingAddressLink: `[data-testid="checkout-change-address-button"]`,
+      checkoutChangeShippingAddressLink: `[data-testid="checkout-change-shipping-address-button"]`,
       addNewShippingAddressButton: `[data-testid="add-new-address-button"]`,
       addressFirstName: `[data-testid="checkout-first-name-input"]`,
       checkoutSaveAddressButton: 'checkout-save-address-button',
@@ -30,18 +30,18 @@ class CheckoutPage extends BasePage {
     paymentMethod: {
       checkoutPaymentMethodTitle: 'checkout-payment-method-title',
       checkoutCreditCardButton: 'checkout-credit-card-button',
-      checkoutDebitCardButton: 'checkout-debit-card-button',
-      checkoutNetbankingButton: 'checkout-netbanking-button',
       checkoutCodButton: 'checkout-cod-button',
       checkoutCardNumberInput: 'checkout-card-number-input',
       checkoutCardHolderNameInput: 'checkout-cardholder-name-input',
       checkoutExpirationDateMonthInput: 'checkout-expiration-date-month-input',
       checkoutExpirationDateYearInput: 'checkout-expiration-date-year-input',
       checkoutCvvInput: 'checkout-cvv-input',
+      checkoutUpiButton: 'checkout-upi-button',
+      checkoutUpiIdInput: 'checkout-upi-id-input',
     },
     orderSummary: {
       checkoutOrderSummaryTitle: 'checkout-order-summary-title',
-      checkoutOrderSummaryImage: '[data-testid="checkout-order-summary-title"] + div img',
+      checkoutOrderSummaryImage: '[data-testid="checkout-order-summary-title"]+div>img[src^="https://cdn.example.com/images/products/thumbnails/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]',
       checkoutProductName: 'checkout-product-header',
       checkoutProductQuantity: 'checkout-product-quantity',
       checkoutProductPrice: 'checkout-product-price',
